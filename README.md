@@ -164,3 +164,40 @@ difficulty combination.
 - The AI does not retreat damaged units or focus-fire.
 - Long games on Cadet can stall out past 20 minutes.
 - Largest map holds an 18 MB terrain canvas. Fine on modern phones, possibly not on old ones.
+
+## Native iPhone app (sideload)
+
+`ios/` wraps the same `index.html` in a real iOS app. Nothing is copied: the
+Xcode project points at the `index.html` in this folder, so the web version and
+the app never drift apart.
+
+What the app adds over the home-screen web app:
+
+- **Saves that stick.** Saves go to a file the app owns, not Safari's web
+  storage, so iOS can't wipe them. Leaving the app pauses the match and saves.
+- **No stale builds.** The game ships inside the app, so the old "it's reverted
+  to an old version" caching problem can't happen.
+- **Haptics.** Select, orders, builds, research done, alerts, errors, win/lose.
+- **Proper fullscreen.** No status bar, home indicator hidden, and edge swipes
+  need a second swipe so you don't leave mid-battle.
+- Game audio mixes with your music and follows the silent switch.
+- Works fully offline.
+
+### Install straight from Xcode (simplest)
+1. Open `ios/FieldCommand.xcodeproj` in Xcode.
+2. Click the project → FieldCommand target → **Signing & Capabilities** → pick
+   your Apple ID as the Team. If it complains about the bundle ID, change
+   `com.gwain153.fieldcommand` to anything unique.
+3. Plug in the iPhone, pick it as the run destination, press ▶.
+4. First time only: on the phone, Settings → General → VPN & Device Management →
+   trust your developer profile. Settings → Privacy & Security → Developer Mode
+   → on (it restarts).
+
+A free Apple ID signs for 7 days. Press ▶ again to refresh; saves survive.
+
+### Or build an IPA for SideStore
+```
+cd ios && ./make-ipa.sh
+```
+AirDrop `FieldCommand.ipa` to the phone and open it in SideStore, which then
+handles the 7-day refresh itself.
